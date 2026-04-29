@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주방수전 선택 - ANNA Design</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState } = React;
+
+    // 제품 데이터 - 흰 배경 제품 사진만
+    const PRODUCTS = [
+      {
+        id: 1,
+        category: '국산 수전',
+        items: [
+          {
+            type: '폰타나 엘라라 U형',
+            images: [
+              'https://www.duck-in.co.kr/uploads/hg1603042/202504/d8664196125594a794956321638112e2_crop.jpg',
+              'https://www.duck-in.co.kr/uploads/hg1603042/202504/d41859495052510189269c551d9fe8b8_crop.jpg'
+            ],
+            productName: '엘라라 TF-K4612U.BN 브러쉬드 무광 니켈 U형 주방 수전',
+            code: 'TF-K4612U.BN',
+            brand: '폰타나(FONTANA)',
+            link: 'https://www.duck-in.co.kr/home/info/4441'
+          },
+          {
+            type: '필로토 슈티에',
+            images: [
+              'https://www.duck-in.co.kr/uploads/hg1603042/202602/f31dcd6f9e3438f6365a887925929a0d_crop.jpg',
+              'https://www.duck-in.co.kr/uploads/hg1603042/202601/af482fb9beb5d134a4d9e3e1962721c7_crop.jpg'
+            ],
+            productName: '슈티에 103 무광 니켈 주방 거위목 수전',
+            code: '슈티에 103',
+            brand: '필로토(PILOTO)',
+            link: 'https://www.duck-in.co.kr/home/info/4001'
+          }
+        ]
+      },
+      {
+        id: 2,
+        category: '수입 수전',
+        items: [
+          {
+            type: '그로헤 민타 U',
+            images: [
+              'https://www.duck-in.co.kr/uploads/hg1603042/202603/05bfdc2b88ff5c839a12b8a44d535335_crop.jpg',
+              'https://www.duck-in.co.kr/uploads/hg1603042/202603/a0f82a360ad80705fe8b1f026917df84_crop.jpg'
+            ],
+            productName: '32321DC2 Minta U 민타 니켈 무광 수입수전',
+            code: '32321DC2',
+            brand: '그로헤(GROHE)',
+            link: 'https://www.duck-in.co.kr/home/info/4343'
+          },
+          {
+            type: '그로헤 민타 D',
+            images: [
+              'https://www.duck-in.co.kr/uploads/hg1603042/202603/2723048a8db7bc28e0f1f6b6b375bae1_crop.jpg',
+              'https://www.duck-in.co.kr/uploads/hg1603042/202603/cb68f18a9f0eab12f067ae474d996d41_crop.jpg'
+            ],
+            productName: '32322DC2 Minta D 민타 니켈 무광 수입수전',
+            code: '32322DC2',
+            brand: '그로헤(GROHE)',
+            link: 'https://www.duck-in.co.kr/home/info/4341'
+          }
+        ]
+      }
+    ];
+
+    function KitchenFaucetSelector() {
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [imageIndices, setImageIndices] = useState({});
+
+      const getImageIndex = (itemCode) => {
+        return imageIndices[itemCode] || 0;
+      };
+
+      const setImageIndex = (itemCode, index) => {
+        setImageIndices(prev => ({
+          ...prev,
+          [itemCode]: index
+        }));
+      };
+
+      const handleImageClick = (e, item, direction) => {
+        e.stopPropagation();
+        const currentIndex = getImageIndex(item.code);
+        const totalImages = item.images.length;
+        
+        if (direction === 'next') {
+          setImageIndex(item.code, (currentIndex + 1) % totalImages);
+        } else {
+          setImageIndex(item.code, (currentIndex - 1 + totalImages) % totalImages);
+        }
+      };
+
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(to bottom, #f5f1ed 0%, #ebe5df 100%)',
+          fontFamily: "'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif"
+        }}>
+          {/* Header */}
+          <header style={{
+            background: '#e3ddd4',
+            padding: '2rem 4rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            borderBottom: '1px solid rgba(0,0,0,0.1)'
+          }}>
+            <div>
+              <h1 style={{
+                fontSize: '30.67px',
+                fontWeight: '500',
+                fontFamily: "'Gmarket Sans', sans-serif",
+                color: '#3a3431',
+                letterSpacing: '0.02em',
+                lineHeight: '0.95',
+                margin: 0
+              }}>Kitchen Faucet</h1>
+              <p style={{
+                fontSize: '17.07px',
+                color: '#6b6460',
+                margin: '0.5rem 0 0 0',
+                fontWeight: '300'
+              }}>주방수전</p>
+            </div>
+          </header>
+
+          {/* Main Content */}
+          <main style={{ padding: '3rem 4rem' }}>
+            {PRODUCTS.map((category) => (
+              <section key={category.id} style={{ marginBottom: '4rem' }}>
+                <h2 style={{
+                  fontSize: '1.5rem',
+                  fontWeight: '600',
+                  color: '#3a3431',
+                  marginBottom: '3rem',
+                  position: 'relative',
+                  paddingLeft: '1.5rem'
+                }}>
+                  <span style={{
+                    position: 'absolute',
+                    left: 0,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: '8px',
+                    height: '8px',
+                    background: '#8b7d6b',
+                    borderRadius: '50%'
+                  }}></span>
+                  {category.category}
+                </h2>
+
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))',
+                  gap: '2.5rem'
+                }}>
+                  {category.items.map((item, index) => {
+                    const currentImageIndex = getImageIndex(item.code);
+                    
+                    return (
+                      <div
+                        key={index}
+                        onClick={() => setSelectedProduct(item)}
+                        style={{
+                          background: '#ffffff',
+                          borderRadius: '12px',
+                          overflow: 'hidden',
+                          boxShadow: selectedProduct?.code === item.code 
+                            ? '0 8px 32px rgba(139, 125, 107, 0.3)'
+                            : '0 4px 16px rgba(0,0,0,0.08)',
+                          cursor: 'pointer',
+                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                          transform: selectedProduct?.code === item.code ? 'translateY(-4px)' : 'translateY(0)',
+                          border: selectedProduct?.code === item.code ? '2px solid #8b7d6b' : '2px solid transparent'
+                        }}
+                      >
+                        <div style={{
+                          background: 'linear-gradient(135deg, #8b7d6b 0%, #a39485 100%)',
+                          color: '#ffffff',
+                          padding: '0.75rem 2rem',
+                          fontSize: '1rem',
+                          fontWeight: '600',
+                          letterSpacing: '0.05em'
+                        }}>
+                          • {item.type}
+                        </div>
+
+                        <div style={{ padding: '2rem' }}>
+                          {/* Image with left/right click areas */}
+                          <div 
+                            style={{
+                              width: '100%',
+                              height: '350px',
+                              background: '#ffffff',
+                              borderRadius: '8px',
+                              marginBottom: '2rem',
+                              overflow: 'hidden',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              border: '1px solid #e0d9d0',
+                              position: 'relative'
+                            }}
+                          >
+                            <img 
+                              src={item.images[currentImageIndex]} 
+                              alt={item.productName}
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain',
+                                padding: '1rem',
+                                transition: 'opacity 0.3s ease'
+                              }}
+                            />
+                            
+                            {/* Left click area */}
+                            {item.images.length > 1 && (
+                              <div
+                                onClick={(e) => handleImageClick(e, item, 'prev')}
+                                style={{
+                                  position: 'absolute',
+                                  left: 0,
+                                  top: 0,
+                                  bottom: 0,
+                                  width: '50%',
+                                  cursor: 'w-resize',
+                                  zIndex: 10
+                                }}
+                              />
+                            )}
+                            
+                            {/* Right click area */}
+                            {item.images.length > 1 && (
+                              <div
+                                onClick={(e) => handleImageClick(e, item, 'next')}
+                                style={{
+                                  position: 'absolute',
+                                  right: 0,
+                                  top: 0,
+                                  bottom: 0,
+                                  width: '50%',
+                                  cursor: 'e-resize',
+                                  zIndex: 10
+                                }}
+                              />
+                            )}
+                          </div>
+
+                          <div style={{
+                            borderTop: '1px solid #e0d9d0',
+                            paddingTop: '1.5rem'
+                          }}>
+                            <div style={{ marginBottom: '1rem' }}>
+                              <div style={{
+                                fontSize: '0.85rem',
+                                color: '#8b7d6b',
+                                marginBottom: '0.5rem',
+                                fontWeight: '600'
+                              }}>브랜드</div>
+                              <div style={{
+                                fontSize: '1rem',
+                                color: '#3a3431',
+                                fontWeight: '400'
+                              }}>{item.brand}</div>
+                            </div>
+                            <div style={{ marginBottom: '1rem' }}>
+                              <div style={{
+                                fontSize: '0.85rem',
+                                color: '#8b7d6b',
+                                marginBottom: '0.5rem',
+                                fontWeight: '600'
+                              }}>모델명</div>
+                              <div style={{
+                                fontSize: '1rem',
+                                color: '#3a3431',
+                                fontWeight: '400'
+                              }}>{item.code}</div>
+                            </div>
+                            <div>
+                              <div style={{
+                                fontSize: '0.85rem',
+                                color: '#8b7d6b',
+                                marginBottom: '0.5rem',
+                                fontWeight: '600'
+                              }}>제품명</div>
+                              <div style={{
+                                fontSize: '0.95rem',
+                                color: '#3a3431',
+                                fontWeight: '400',
+                                lineHeight: '1.5'
+                              }}>{item.productName}</div>
+                            </div>
+                          </div>
+
+                          {item.link && (
+                            <a 
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                display: 'block',
+                                marginTop: '1.5rem',
+                                padding: '0.75rem',
+                                background: 'linear-gradient(135deg, #8b7d6b 0%, #a39485 100%)',
+                                color: '#ffffff',
+                                textAlign: 'center',
+                                borderRadius: '6px',
+                                textDecoration: 'none',
+                                fontSize: '0.9rem',
+                                fontWeight: '600',
+                                transition: 'all 0.3s ease'
+                              }}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              자세히 보기 →
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+
+            {selectedProduct && (
+              <div style={{
+                position: 'fixed',
+                bottom: '2rem',
+                right: '2rem',
+                background: '#ffffff',
+                padding: '1.5rem 2rem',
+                borderRadius: '12px',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
+                animation: 'slideUp 0.3s ease',
+                border: '2px solid #8b7d6b'
+              }}>
+                <div style={{
+                  fontSize: '0.85rem',
+                  color: '#8b7d6b',
+                  marginBottom: '0.5rem',
+                  fontWeight: '500'
+                }}>선택된 제품</div>
+                <div style={{
+                  fontSize: '1.1rem',
+                  color: '#3a3431',
+                  fontWeight: '600'
+                }}>
+                  {selectedProduct.productName} ({selectedProduct.code})
+                </div>
+              </div>
+            )}
+          </main>
+
+          <style>{`
+            @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+            @import url('https://webfontworld.github.io/gmarket/GmarketSans.css');
+            
+            @keyframes slideUp {
+              from {
+                transform: translateY(20px);
+                opacity: 0;
+              }
+              to {
+                transform: translateY(0);
+                opacity: 1;
+              }
+            }
+
+            * {
+              box-sizing: border-box;
+              font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            }
+          `}</style>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<KitchenFaucetSelector />, document.getElementById('root'));
+  </script>
+</body>
+</html>
